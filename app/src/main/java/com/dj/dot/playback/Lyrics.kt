@@ -42,7 +42,7 @@ object LyricsParser {
         clean.lineSequence().forEach { line ->
             val tags = timeTag.findAll(line).toList()
             if (tags.isNotEmpty()) {
-                val text = line.substring(tags.last().range.last + 1).trim()
+                val text = line.substring(tags.last().range.last + 1).trim().replace(Regex("""^(v\d+:\s*|\[bg:\s*)"""), "").replace(Regex("""\s*<\d{1,3}:\d{2}([.:]\d{1,3})?>\s*"""), " ").removeSuffix("]").trim()
                 tags.forEach { m ->
                     val frac = m.groupValues[3]
                     val ms = when (frac.length) {
