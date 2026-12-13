@@ -92,6 +92,7 @@ class Settings(context: Context) {
     val glyphBrightness = portableInt("glyph_brightness", 100)
     val glyphSensitivity = portableInt("glyph_sensitivity", 100)
     val glyphBeatFlash = portableBool("glyph_beat_flash", true)
+    val bedsideOnPlug = bool("bedside_on_plug", false)
     val showOnLockScreen = bool("lock_screen", false)
     /** Folders the user granted for reading .lrc files, one tree uri per line. */
     val lyricsFolders = string("lyrics_folders", "")

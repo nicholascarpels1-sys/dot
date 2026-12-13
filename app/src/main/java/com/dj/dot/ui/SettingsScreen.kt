@@ -79,6 +79,7 @@ fun SettingsScreen() {
     val shake by s.shakeForRandom.flow.collectAsStateWithLifecycle()
     val playOnConnect by s.playOnConnect.flow.collectAsStateWithLifecycle()
     val bedside by s.bedsideWhenCharging.flow.collectAsStateWithLifecycle()
+    val bedsideOnPlug by s.bedsideOnPlug.flow.collectAsStateWithLifecycle()
     val lockScreen by s.showOnLockScreen.flow.collectAsStateWithLifecycle()
     val scanning by dot.library.scanning.collectAsStateWithLifecycle()
     val lib by dot.library.data.collectAsStateWithLifecycle()
@@ -136,6 +137,7 @@ fun SettingsScreen() {
         item { PickerRow("Cover style", "Or tap the album art to switch", ArtStyle.entries.map { it.label }, artStyle) { s.artStyle.set(it) } }
         item { SwitchRow("Show on lock screen", "Stays open over the lock screen with an Unlock button", lockScreen) { s.showOnLockScreen.set(it) } }
         item { SwitchRow("Bedside clock when charging", "After a minute untouched on the charger", bedside) { s.bedsideWhenCharging.set(it) } }
+        item { SwitchRow("Bedside clock on plug-in", "Opens the moment you plug in, while Dot is open", bedsideOnPlug) { s.bedsideOnPlug.set(it) } }
         item { NavRow("Open bedside clock", "Big dot clock with what's playing") { app.bedside = true } }
         if (dot.glyph.supported) item {
             val unavailable by dot.glyph.unavailable.collectAsStateWithLifecycle()

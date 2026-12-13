@@ -397,7 +397,9 @@ private fun BedsideWhenCharging(app: AppState) {
             context, receiver, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         sticky?.let { charging = it.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0 }
-        onStopOrDispose { context.unregisterReceiver(receiver) }
+        val plug = object : android.content.BroadcastReceiver() { override fun onReceive(c: Context, i: android.content.Intent) { if (DotApp.instance.settings.bedsideOnPlug.value && !app.party) { app.bedside = true; autoOpened = true } } }
+        ContextCompat.registerReceiver(context, plug, android.content.IntentFilter(android.content.Intent.ACTION_POWER_CONNECTED), ContextCompat.RECEIVER_NOT_EXPORTED)
+        onStopOrDispose { context.unregisterReceiver(receiver); context.unregisterReceiver(plug) }
     }
 
     LaunchedEffect(charging, enabled, app.bedside, app.party) {
